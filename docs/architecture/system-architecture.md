@@ -9,6 +9,10 @@ Task 3.1 trong báo cáo sử dụng [sơ đồ ngữ cảnh và container](c4/c
 Khách hàng dùng BrewLite để xem menu, chọn món, đặt đơn, thanh toán và theo dõi tiến độ. Nhân viên quầy dùng giao diện quản trị để xử lý đơn đã thanh toán. Quản trị viên quản lý thêm nguyên liệu, công thức và khuyến mãi. Các thao tác của nhân viên trên giao diện quản trị hiện dùng tài khoản có vai trò `ADMIN`.
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     Customer["Khách hàng"] -->|"Đặt món, thanh toán, theo dõi đơn"| BrewLite["BrewLite"]
     Admin["Nhân viên quầy / Quản trị viên"] -->|"Xử lý đơn, quản trị cửa hàng"| BrewLite
@@ -22,6 +26,10 @@ PayOS phục vụ luồng VietQR khi kênh thanh toán được cấu hình. Lu�
 ## 2. Kiến trúc container
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     Browser["Trình duyệt"]
     subgraph BrewLite["BrewLite"]
@@ -79,6 +87,10 @@ Các module nằm trong [mã nguồn API](../../apps/api/src/modules/), được
 Controller nhận HTTP và chuyển yêu cầu cho service sau bước guard và validation. `OrdersService` điều phối tạo đơn và gọi `InventoryService` để giữ nguyên liệu. `CheckoutService` xác nhận thanh toán, điều phối tồn kho và gọi `RewardsService` để ghi điểm, xử lý voucher. Các service nhận cùng Prisma transaction khi cập nhật nhiều bảng trong một thao tác. `AdminService` dùng lại nghiệp vụ tồn kho khi xử lý hủy đơn từ màn hình quản trị. [Khởi tạo NestJS](../../apps/api/src/main.ts) · [OrdersService](../../apps/api/src/modules/orders/orders.service.ts) · [CheckoutService](../../apps/api/src/modules/checkout/checkout.service.ts) · [AdminService](../../apps/api/src/modules/admin/admin.service.ts)
 
 ```mermaid
+---
+config:
+  look: classic
+---
 flowchart LR
     Web["Web Next.js"] --> Controllers["Controller, guard và DTO"]
     Controllers --> Auth["Auth"]
